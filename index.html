@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfcf9">
+  <meta name="description" content="Тридцать билетов к коллоквиуму по методам математической физики. Конспект, доказательства, схемы и флеш-карточки.">
+  <title>ММФ · Интегральные уравнения</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.TICKETS = [];
+    window.MathJax = {
+      skipStartupTypeset: true,
+      messageStyle: 'none',
+      showMathMenu: false,
+      showProcessingMessages: false,
+      CommonHTML: { linebreaks: { automatic: true, width: 'container' } }
+    };
+  </script>
+  <script defer src="vendor/mathjax/MathJax.js?config=TeX-AMS_CHTML-full"></script>
+  <script defer src="part-01.js"></script>
+  <script defer src="part-02.js"></script>
+  <script defer src="part-03.js"></script>
+  <script defer src="diagrams.js"></script>
+  <script defer src="audit-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reading">Перейти к материалу</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#bilet-1" aria-label="Учебник ММФ, первый билет">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span><strong>ММФ</strong><small>Методы математической физики</small></span>
+      </a>
+      <div class="header-actions">
+        <button id="contents-toggle" class="button secondary mobile-only" aria-expanded="false" aria-controls="contents">Оглавление</button>
+        <a class="review-link audit-link" href="#audit">Аудит доказательств</a>
+        <a class="review-link" href="#kartochki"><span class="cards-icon" aria-hidden="true"></span>Флеш-карточки</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="contents" class="sidebar" aria-label="Оглавление">
+      <div class="sidebar-head">
+        <h2>Оглавление</h2>
+        <label class="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="Номер или тема" aria-label="Поиск по билетам" autocomplete="off">
+        </label>
+      </div>
+      <nav id="ticket-links" class="ticket-links" aria-label="Билеты"></nav>
+    </aside>
+
+    <main id="reading" class="reading" tabindex="-1">
+      <noscript><p class="callout">Для открытия билетов и карточек включите JavaScript в браузере.</p></noscript>
+      <header class="chapter-header">
+        <div class="chapter-meta">
+          <p id="kicker" class="eyebrow">Билет 01 из 30</p>
+          <span id="current-unit" class="unit-label" hidden></span>
+        </div>
+        <h1 id="page-title" tabindex="-1">Интегральные уравнения</h1>
+        <p id="intro" class="chapter-intro">Как определить род уравнения, выбрать пределы интегрирования и распознать оператор Гильберта–Шмидта.</p>
+      </header>
+
+      <div id="ticket-pane">
+        <div class="reading-toolbar">
+          <a id="ticket-cards-shortcut" class="text-button" href="#bilet-1-kartochki">К карточкам</a>
+          <button id="toggle-proofs" class="text-button" type="button" aria-controls="lesson">Раскрыть доказательства</button>
+        </div>
+        <article id="lesson" class="lesson" aria-labelledby="page-title"></article>
+        <details id="sources" class="sources">
+          <summary>Источники билета</summary>
+          <p id="source-note"></p>
+        </details>
+        <div class="finish-line">
+          <button id="mark" class="button primary" type="button" aria-pressed="false"></button>
+        </div>
+      </div>
+
+      <section id="audit-pane" class="audit-pane" aria-labelledby="page-title" hidden></section>
+
+      <section id="cards" class="review" aria-labelledby="cards-title" tabindex="-1">
+        <div class="section-head">
+          <h2 id="cards-title">Флеш-карточки</h2>
+          <a id="all-cards" class="text-button" href="#kartochki">Все билеты</a>
+        </div>
+        <div id="deck-tools" class="deck-tools" hidden>
+          <label for="deck-select">Темы</label>
+          <select id="deck-select"><option value="">Все билеты</option></select>
+          <button id="shuffle" class="button secondary" type="button">Перемешать</button>
+        </div>
+        <div class="flashcard">
+          <div class="card-meta">
+            <p id="card-topic"></p>
+            <span id="card-count" aria-live="polite"></span>
+          </div>
+          <div id="card-question" class="card-question"></div>
+          <button id="reveal" class="button primary" type="button" aria-expanded="false" aria-controls="card-answer">Показать ответ</button>
+          <div id="card-answer" class="card-answer" hidden></div>
+        </div>
+        <div class="card-nav">
+          <button id="card-prev" class="button secondary" type="button">Назад</button>
+          <button id="card-next" class="button secondary" type="button">Следующая карточка</button>
+        </div>
+      </section>
+      <nav id="ticket-pager" class="ticket-pager" aria-label="Переход между билетами"></nav>
+    </main>
+
+    <aside class="guide" aria-label="Навигация по материалу и прогресс">
+      <nav id="outline" class="outline" aria-label="В этом билете">
+        <h2>В этом билете</h2>
+        <ul id="outline-links"></ul>
+      </nav>
+      <section class="progress-panel">
+        <h2>Мой прогресс</h2>
+        <p><strong id="progress-value">0</strong><span> / 30 билетов</span></p>
+        <progress id="progress-meter" value="0" max="30" aria-label="Пройденные билеты"></progress>
+        <p class="progress-hint">Отмечайте разобранные билеты в конце конспекта.</p>
+        <button id="reset-progress" class="text-button reset-progress" type="button">Сбросить все галочки</button>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>
